@@ -88,10 +88,11 @@ const badge = (s: string) => (
   </span>
 );
 const logo = (
-  <div className="brand">
-    <div className="weave" />
-    Тиротекс
-  </div>
+  <div
+    className="brand"
+    role="img"
+    aria-label="Текстильная компания Тиротекс"
+  />
 );
 function App() {
   const [d, set] = useState<Row | null>(null),
@@ -197,10 +198,19 @@ function App() {
   if (!d)
     return (
       <main className="login">
-        <form onSubmit={submit}>
+        <section className="identity">
           {logo}
-          <h1>Вход в систему</h1>
-          <p>Управление ткацким производством</p>
+          <div>
+            <span>ТКАЦКИЙ ЦЕХ</span>
+            <h1>
+              Управление
+              <br />
+              производством
+            </h1>
+          </div>
+        </section>
+        <form onSubmit={submit}>
+          <h2>Вход в систему</h2>
           <label>
             Логин
             <input name="login" required autoComplete="username" />
@@ -239,7 +249,7 @@ function App() {
     d.looms.filter((l: Row) => !current(l.id) && !l.repair).length,
     d.looms.filter((l: Row) => l.repair).length,
   ];
-  const colors = ["#3365dc", "#18ad93", "#efac44"];
+  const colors = ["var(--navy)", "var(--jade)", "var(--amber)"];
   const stats = [
     ["В работе", active.length, "заказов", ClipboardList],
     ["Выпуск сегодня", fmt(sum(today, "good")) + " м", "годная ткань", Layers],
@@ -285,7 +295,7 @@ function App() {
           <CartesianGrid
             vertical={false}
             strokeDasharray="4 5"
-            stroke="#dfe6f1"
+            stroke="var(--border)"
           />
           <XAxis
             dataKey="date"
@@ -294,15 +304,18 @@ function App() {
             fontSize={12}
           />
           <YAxis width={57} axisLine={false} tickLine={false} fontSize={12} />
-          <Tooltip cursor={{ fill: "#f4f7fc" }} />
+          <Tooltip cursor={{ fill: "var(--wash)" }} />
           <Bar
             dataKey="Годно"
-            radius={[5, 5, 0, 0]}
+            radius={[2, 2, 0, 0]}
             isAnimationActive={false}
             maxBarSize={42}
           >
             {chart.map((v, i) => (
-              <Cell key={i} fill={i === days - 1 ? colors[0] : "#9bbcff"} />
+              <Cell
+                key={i}
+                fill={i === days - 1 ? colors[0] : "var(--series)"}
+              />
             ))}
           </Bar>
         </BarChart>
@@ -689,7 +702,7 @@ function App() {
             <article key={t}>
               <div className="row">
                 {t}
-                <Icon color={[...colors, "#9360c8"][i]} />
+                <Icon color={[...colors, "var(--slate)"][i]} />
               </div>
               <strong>{v}</strong>
               <small>{l}</small>
@@ -838,12 +851,13 @@ function App() {
     <>
       <aside>
         {logo}
-        <nav>
+        <nav aria-label="Разделы">
           {Object.entries(pages)
             .filter(([k]) => admin || k !== "events")
             .map(([k, [s, I]]) => (
               <button
                 key={k}
+                aria-current={k === page ? "page" : undefined}
                 className={k === page ? "selected" : ""}
                 onClick={() => nav(k)}
               >
@@ -853,6 +867,13 @@ function App() {
             ))}
         </nav>
         <footer>
+          <span className="initials">
+            {d.user.name
+              .split(" ")
+              .map((part: string) => part[0])
+              .slice(0, 2)
+              .join("")}
+          </span>
           <div>
             {d.user.name}
             <small>{roles[d.user.role]}</small>
@@ -863,6 +884,7 @@ function App() {
         </footer>
       </aside>
       <main>
+        <div className="printLogo">{logo}</div>
         <header>
           <div>
             <h1>{page === "home" ? "Обзор производства" : pages[page][0]}</h1>
@@ -925,6 +947,7 @@ function App() {
               <button
                 type="button"
                 className="text"
+                aria-label="Закрыть"
                 onClick={() => {
                   show(null);
                   fail("");
