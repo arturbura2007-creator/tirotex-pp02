@@ -1,0 +1,16 @@
+digraph G {graph[pad=.22,nodesep=.33,ranksep=.46,bgcolor="white"]; node[fontname="Arial",fontsize=15,color="#32567d",style=filled,fillcolor="#eef5fb",margin=".20,.13",fontcolor="#17283f"];edge[fontname="Arial",fontsize=13,color="#42638a",fontcolor="#233954"];rankdir=TB
+node [shape=record,style="filled",fontsize=15]
+Department[label="{Department|PK id\lname\l}"]
+Employee[label="{Employee|PK id\lFK departmentId\lname, position\l}"]
+Shift[label="{Shift|PK id\lFK employeeId\ldate, period\l}"]
+Partner[label="{Partner|PK id\lname, kind, contact\l}"]
+Material[label="{Material|PK id\lname, grams\l}"]
+Receipt[label="{Receipt|PK id\lFK materialId\lFK partnerId\lgrams, date\l}"]
+Loom[label="{Loom|PK id\lname, repair\l}"]
+Job[label="{Job|PK id\lFK partnerId\lFK materialId\lFK loomId (NULL)\lfabric, plan, done\lrate, due\l}"]
+Batch[label="{Batch|PK id\lFK jobId\lFK loomId\lFK shiftId\lgood, defect, reason\lgrams, date, key\l}"]
+User[label="{User|PK id\llogin, hash, role, name\l}"]
+Event[label="{Event|PK id\lFK userId\laction, entity, at\l}"]
+edge[dir=both,arrowtail=teetee,arrowhead=crowodot]
+Department->Employee->Shift->Batch;Material->Receipt;Partner->Receipt;Partner->Job;Material->Job;Loom->Job[arrowtail=teeodot];Loom->Batch;Job->Batch;User->Event
+}

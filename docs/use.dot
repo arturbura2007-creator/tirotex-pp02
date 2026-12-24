@@ -1,0 +1,13 @@
+digraph G {graph[pad=.22,nodesep=.33,ranksep=.46,bgcolor="white"]; node[fontname="Arial",fontsize=15,color="#32567d",style=filled,fillcolor="#eef5fb",margin=".20,.13",fontcolor="#17283f"];edge[fontname="Arial",fontsize=13,color="#42638a",fontcolor="#233954"];rankdir=LR
+ node[shape=plaintext,style="",fontsize=16]
+ a[label="«actor»\nАдминистратор"];m[label="«actor»\nМастер"];v[label="«actor»\nНаблюдатель"]
+ a->m->v [arrowhead=empty]
+ subgraph cluster_sys {
+ label="ИС «Тиротекс»";color="#67819b";fontname="Arial";style=rounded
+ node[shape=ellipse,style=filled,fontsize=14]
+ dir[label="Вести справочники"];audit[label="Читать журнал"]
+ job[label="Назначить станок"];shift[label="Планировать смену"];stock[label="Принять сырьё"];lot[label="Записать партию"];debit[label="Списать сырьё"];read[label="Просмотреть отчёт"];excel[label="Выгрузить Excel"]
+ lot->debit[style=dashed,label="«include»",arrowhead=open]
+ }
+ edge[dir=none]
+ a->dir;a->audit;m->job;m->shift;m->stock;m->lot;v->read;v->excel}

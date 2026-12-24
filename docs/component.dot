@@ -1,0 +1,6 @@
+digraph G {graph[pad=.22,nodesep=.33,ranksep=.46,bgcolor="white"]; node[fontname="Arial",fontsize=15,color="#32567d",style=filled,fillcolor="#eef5fb",margin=".20,.13",fontcolor="#17283f"];edge[fontname="Arial",fontsize=13,color="#42638a",fontcolor="#233954"];node [shape=component]
+ UI[label="React • интерфейс"];Api[label="NestJS • Api"];Auth[label="JWT • auth"];Validation[label="Zod • parse"];Change[label="change / apply"];State[label="snapshot"];Export[label="ExcelJS"];Prisma[label="Prisma Client"];DB[shape=cylinder,label="PostgreSQL"]
+ UI->Api [label="HTTP / JSON"]
+ Api->Auth;Api->Change;Api->State;Api->Export
+ Change->Validation;Change->Prisma;State->Prisma;Api->Prisma[label="выгрузка"]
+ Prisma->DB[label="SQL"]}

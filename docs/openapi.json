@@ -1,1 +1,744 @@
-{"openapi":"3.0.3","info":{"title":"Тиротекс • API производства","version":"2.0"},"components":{"securitySchemes":{"bearer":{"type":"http","scheme":"bearer"}}},"paths":{"/api/login":{"post":{"summary":"Вход","description":"Получение JWT","parameters":[],"security":[],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"login":{"type":"string","minLength":1,"maxLength":100},"password":{"type":"string","minLength":1,"maxLength":72}},"required":["login","password"],"additionalProperties":false}}}},"responses":{"201":{"description":"Успешно"},"400":{"description":"Ошибка полей"},"401":{"description":"Вход не выполнен"},"403":{"description":"Недостаточно прав"},"404":{"description":"Нет записи"},"409":{"description":"Конфликт данных"}}}},"/api/jobs":{"post":{"summary":"Создание заказа","description":"Мастер или администратор","parameters":[],"security":[{"bearer":[]}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"partnerId":{"type":"integer","minimum":0,"exclusiveMinimum":true,"maximum":2147483647},"materialId":{"type":"integer","minimum":0,"exclusiveMinimum":true,"maximum":2147483647},"fabric":{"type":"string","minLength":1,"maxLength":100},"rate":{"type":"integer","minimum":0,"exclusiveMinimum":true,"maximum":10000},"plan":{"type":"integer","minimum":0,"exclusiveMinimum":true,"maximum":10000000},"due":{"type":"string","format":"date","pattern":"^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"},"loomId":{"nullable":true,"type":"integer","minimum":0,"exclusiveMinimum":true,"maximum":2147483647}},"required":["partnerId","materialId","fabric","rate","plan","due","loomId"],"additionalProperties":false}}}},"responses":{"201":{"description":"Успешно"},"400":{"description":"Ошибка полей"},"401":{"description":"Вход не выполнен"},"403":{"description":"Недостаточно прав"},"404":{"description":"Нет записи"},"409":{"description":"Конфликт данных"}}},"get":{"summary":"Список jobs","description":"Чтение. Журнал событий доступен администратору.","parameters":[],"security":[{"bearer":[]}],"responses":{"200":{"description":"Успешно"},"400":{"description":"Ошибка полей"},"401":{"description":"Вход не выполнен"},"403":{"description":"Недостаточно прав"},"404":{"description":"Нет записи"},"409":{"description":"Конфликт данных"}}}},"/api/jobs/{id}":{"patch":{"summary":"Изменение заказа","description":"Мастер или администратор","parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"integer"}}],"security":[{"bearer":[]}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"loomId":{"nullable":true,"type":"integer","minimum":0,"exclusiveMinimum":true,"maximum":2147483647},"plan":{"type":"integer","minimum":0,"exclusiveMinimum":true,"maximum":10000000},"due":{"type":"string","format":"date","pattern":"^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"}},"required":["loomId","plan","due"],"additionalProperties":false}}}},"responses":{"200":{"description":"Успешно"},"400":{"description":"Ошибка полей"},"401":{"description":"Вход не выполнен"},"403":{"description":"Недостаточно прав"},"404":{"description":"Нет записи"},"409":{"description":"Конфликт данных"}}}},"/api/batches":{"post":{"summary":"Регистрация партии","description":"Мастер или администратор","parameters":[],"security":[{"bearer":[]}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"jobId":{"type":"integer","minimum":0,"exclusiveMinimum":true,"maximum":2147483647},"shiftId":{"type":"integer","minimum":0,"exclusiveMinimum":true,"maximum":2147483647},"good":{"type":"integer","minimum":0,"maximum":10000000},"defect":{"type":"integer","minimum":0,"maximum":10000000},"reason":{"type":"string","maxLength":160},"key":{"type":"string","format":"uuid","pattern":"^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"}},"required":["jobId","shiftId","good","defect","reason","key"],"additionalProperties":false}}}},"responses":{"201":{"description":"Успешно"},"400":{"description":"Ошибка полей"},"401":{"description":"Вход не выполнен"},"403":{"description":"Недостаточно прав"},"404":{"description":"Нет записи"},"409":{"description":"Конфликт данных"}}},"get":{"summary":"Список batches","description":"Чтение. Журнал событий доступен администратору.","parameters":[],"security":[{"bearer":[]}],"responses":{"200":{"description":"Успешно"},"400":{"description":"Ошибка полей"},"401":{"description":"Вход не выполнен"},"403":{"description":"Недостаточно прав"},"404":{"description":"Нет записи"},"409":{"description":"Конфликт данных"}}}},"/api/looms":{"post":{"summary":"Добавление станка","description":"Администратор","parameters":[],"security":[{"bearer":[]}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"name":{"type":"string","minLength":1,"maxLength":100}},"required":["name"],"additionalProperties":false}}}},"responses":{"201":{"description":"Успешно"},"400":{"description":"Ошибка полей"},"401":{"description":"Вход не выполнен"},"403":{"description":"Недостаточно прав"},"404":{"description":"Нет записи"},"409":{"description":"Конфликт данных"}}},"get":{"summary":"Список looms","description":"Чтение. Журнал событий доступен администратору.","parameters":[],"security":[{"bearer":[]}],"responses":{"200":{"description":"Успешно"},"400":{"description":"Ошибка полей"},"401":{"description":"Вход не выполнен"},"403":{"description":"Недостаточно прав"},"404":{"description":"Нет записи"},"409":{"description":"Конфликт данных"}}}},"/api/looms/{id}":{"patch":{"summary":"Смена режима станка","description":"Мастер или администратор","parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"integer"}}],"security":[{"bearer":[]}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"repair":{"type":"boolean"}},"required":["repair"],"additionalProperties":false}}}},"responses":{"200":{"description":"Успешно"},"400":{"description":"Ошибка полей"},"401":{"description":"Вход не выполнен"},"403":{"description":"Недостаточно прав"},"404":{"description":"Нет записи"},"409":{"description":"Конфликт данных"}}}},"/api/materials":{"post":{"summary":"Добавление сырья","description":"Администратор","parameters":[],"security":[{"bearer":[]}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"name":{"type":"string","minLength":1,"maxLength":100}},"required":["name"],"additionalProperties":false}}}},"responses":{"201":{"description":"Успешно"},"400":{"description":"Ошибка полей"},"401":{"description":"Вход не выполнен"},"403":{"description":"Недостаточно прав"},"404":{"description":"Нет записи"},"409":{"description":"Конфликт данных"}}},"get":{"summary":"Список materials","description":"Чтение. Журнал событий доступен администратору.","parameters":[],"security":[{"bearer":[]}],"responses":{"200":{"description":"Успешно"},"400":{"description":"Ошибка полей"},"401":{"description":"Вход не выполнен"},"403":{"description":"Недостаточно прав"},"404":{"description":"Нет записи"},"409":{"description":"Конфликт данных"}}}},"/api/receipts":{"post":{"summary":"Приёмка сырья","description":"Мастер или администратор","parameters":[],"security":[{"bearer":[]}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"materialId":{"type":"integer","minimum":0,"exclusiveMinimum":true,"maximum":2147483647},"partnerId":{"type":"integer","minimum":0,"exclusiveMinimum":true,"maximum":2147483647},"grams":{"type":"integer","minimum":0,"exclusiveMinimum":true,"maximum":2147483647}},"required":["materialId","partnerId","grams"],"additionalProperties":false}}}},"responses":{"201":{"description":"Успешно"},"400":{"description":"Ошибка полей"},"401":{"description":"Вход не выполнен"},"403":{"description":"Недостаточно прав"},"404":{"description":"Нет записи"},"409":{"description":"Конфликт данных"}}},"get":{"summary":"Список receipts","description":"Чтение. Журнал событий доступен администратору.","parameters":[],"security":[{"bearer":[]}],"responses":{"200":{"description":"Успешно"},"400":{"description":"Ошибка полей"},"401":{"description":"Вход не выполнен"},"403":{"description":"Недостаточно прав"},"404":{"description":"Нет записи"},"409":{"description":"Конфликт данных"}}}},"/api/partners":{"post":{"summary":"Новый контрагент","description":"Администратор","parameters":[],"security":[{"bearer":[]}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"name":{"type":"string","minLength":1,"maxLength":100},"kind":{"type":"string","enum":["Поставщик","Заказчик"]},"contact":{"type":"string","minLength":1,"maxLength":100}},"required":["name","kind","contact"],"additionalProperties":false}}}},"responses":{"201":{"description":"Успешно"},"400":{"description":"Ошибка полей"},"401":{"description":"Вход не выполнен"},"403":{"description":"Недостаточно прав"},"404":{"description":"Нет записи"},"409":{"description":"Конфликт данных"}}},"get":{"summary":"Список partners","description":"Чтение. Журнал событий доступен администратору.","parameters":[],"security":[{"bearer":[]}],"responses":{"200":{"description":"Успешно"},"400":{"description":"Ошибка полей"},"401":{"description":"Вход не выполнен"},"403":{"description":"Недостаточно прав"},"404":{"description":"Нет записи"},"409":{"description":"Конфликт данных"}}}},"/api/departments":{"post":{"summary":"Новое подразделение","description":"Администратор","parameters":[],"security":[{"bearer":[]}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"name":{"type":"string","minLength":1,"maxLength":100}},"required":["name"],"additionalProperties":false}}}},"responses":{"201":{"description":"Успешно"},"400":{"description":"Ошибка полей"},"401":{"description":"Вход не выполнен"},"403":{"description":"Недостаточно прав"},"404":{"description":"Нет записи"},"409":{"description":"Конфликт данных"}}},"get":{"summary":"Список departments","description":"Чтение. Журнал событий доступен администратору.","parameters":[],"security":[{"bearer":[]}],"responses":{"200":{"description":"Успешно"},"400":{"description":"Ошибка полей"},"401":{"description":"Вход не выполнен"},"403":{"description":"Недостаточно прав"},"404":{"description":"Нет записи"},"409":{"description":"Конфликт данных"}}}},"/api/employees":{"post":{"summary":"Новый сотрудник","description":"Администратор","parameters":[],"security":[{"bearer":[]}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"name":{"type":"string","minLength":1,"maxLength":100},"position":{"type":"string","minLength":1,"maxLength":100},"departmentId":{"type":"integer","minimum":0,"exclusiveMinimum":true,"maximum":2147483647}},"required":["name","position","departmentId"],"additionalProperties":false}}}},"responses":{"201":{"description":"Успешно"},"400":{"description":"Ошибка полей"},"401":{"description":"Вход не выполнен"},"403":{"description":"Недостаточно прав"},"404":{"description":"Нет записи"},"409":{"description":"Конфликт данных"}}},"get":{"summary":"Список employees","description":"Чтение. Журнал событий доступен администратору.","parameters":[],"security":[{"bearer":[]}],"responses":{"200":{"description":"Успешно"},"400":{"description":"Ошибка полей"},"401":{"description":"Вход не выполнен"},"403":{"description":"Недостаточно прав"},"404":{"description":"Нет записи"},"409":{"description":"Конфликт данных"}}}},"/api/shifts":{"post":{"summary":"Планирование смены","description":"Мастер или администратор","parameters":[],"security":[{"bearer":[]}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"employeeId":{"type":"integer","minimum":0,"exclusiveMinimum":true,"maximum":2147483647},"date":{"type":"string","format":"date","pattern":"^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"},"period":{"type":"string","enum":["День","Ночь"]}},"required":["employeeId","date","period"],"additionalProperties":false}}}},"responses":{"201":{"description":"Успешно"},"400":{"description":"Ошибка полей"},"401":{"description":"Вход не выполнен"},"403":{"description":"Недостаточно прав"},"404":{"description":"Нет записи"},"409":{"description":"Конфликт данных"}}},"get":{"summary":"Список shifts","description":"Чтение. Журнал событий доступен администратору.","parameters":[],"security":[{"bearer":[]}],"responses":{"200":{"description":"Успешно"},"400":{"description":"Ошибка полей"},"401":{"description":"Вход не выполнен"},"403":{"description":"Недостаточно прав"},"404":{"description":"Нет записи"},"409":{"description":"Конфликт данных"}}}},"/api/state":{"get":{"summary":"Сводка цеха","description":"Чтение. Журнал событий доступен администратору.","parameters":[],"security":[{"bearer":[]}],"responses":{"200":{"description":"Успешно"},"400":{"description":"Ошибка полей"},"401":{"description":"Вход не выполнен"},"403":{"description":"Недостаточно прав"},"404":{"description":"Нет записи"},"409":{"description":"Конфликт данных"}}}},"/api/export.xlsx":{"get":{"summary":"Выгрузка Excel","description":"Чтение. Журнал событий доступен администратору.","parameters":[{"name":"from","in":"query","required":true,"schema":{"type":"string","format":"date"}},{"name":"to","in":"query","required":true,"schema":{"type":"string","format":"date"}}],"security":[{"bearer":[]}],"responses":{"200":{"description":"Успешно"},"400":{"description":"Ошибка полей"},"401":{"description":"Вход не выполнен"},"403":{"description":"Недостаточно прав"},"404":{"description":"Нет записи"},"409":{"description":"Конфликт данных"}}}},"/api/events":{"get":{"summary":"Список events","description":"Чтение. Журнал событий доступен администратору.","parameters":[],"security":[{"bearer":[]}],"responses":{"200":{"description":"Успешно"},"400":{"description":"Ошибка полей"},"401":{"description":"Вход не выполнен"},"403":{"description":"Недостаточно прав"},"404":{"description":"Нет записи"},"409":{"description":"Конфликт данных"}}}}}}
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Тиротекс • API производства", "version": "2.0" },
+  "components": {
+    "securitySchemes": { "bearer": { "type": "http", "scheme": "bearer" } }
+  },
+  "paths": {
+    "/api/login": {
+      "post": {
+        "summary": "Вход",
+        "description": "Получение JWT",
+        "parameters": [],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "login": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 72
+                  }
+                },
+                "required": ["login", "password"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Успешно" },
+          "400": { "description": "Ошибка полей" },
+          "401": { "description": "Вход не выполнен" },
+          "403": { "description": "Недостаточно прав" },
+          "404": { "description": "Нет записи" },
+          "409": { "description": "Конфликт данных" }
+        }
+      }
+    },
+    "/api/jobs": {
+      "post": {
+        "summary": "Создание заказа",
+        "description": "Мастер или администратор",
+        "parameters": [],
+        "security": [{ "bearer": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "partnerId": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "exclusiveMinimum": true,
+                    "maximum": 2147483647
+                  },
+                  "materialId": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "exclusiveMinimum": true,
+                    "maximum": 2147483647
+                  },
+                  "fabric": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "rate": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "exclusiveMinimum": true,
+                    "maximum": 10000
+                  },
+                  "plan": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "exclusiveMinimum": true,
+                    "maximum": 10000000
+                  },
+                  "due": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  "loomId": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "exclusiveMinimum": true,
+                    "maximum": 2147483647
+                  }
+                },
+                "required": [
+                  "partnerId",
+                  "materialId",
+                  "fabric",
+                  "rate",
+                  "plan",
+                  "due",
+                  "loomId"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Успешно" },
+          "400": { "description": "Ошибка полей" },
+          "401": { "description": "Вход не выполнен" },
+          "403": { "description": "Недостаточно прав" },
+          "404": { "description": "Нет записи" },
+          "409": { "description": "Конфликт данных" }
+        }
+      },
+      "get": {
+        "summary": "Список jobs",
+        "description": "Чтение. Журнал событий доступен администратору.",
+        "parameters": [],
+        "security": [{ "bearer": [] }],
+        "responses": {
+          "200": { "description": "Успешно" },
+          "400": { "description": "Ошибка полей" },
+          "401": { "description": "Вход не выполнен" },
+          "403": { "description": "Недостаточно прав" },
+          "404": { "description": "Нет записи" },
+          "409": { "description": "Конфликт данных" }
+        }
+      }
+    },
+    "/api/jobs/{id}": {
+      "patch": {
+        "summary": "Изменение заказа",
+        "description": "Мастер или администратор",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "security": [{ "bearer": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "loomId": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "exclusiveMinimum": true,
+                    "maximum": 2147483647
+                  },
+                  "plan": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "exclusiveMinimum": true,
+                    "maximum": 10000000
+                  },
+                  "due": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  }
+                },
+                "required": ["loomId", "plan", "due"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Успешно" },
+          "400": { "description": "Ошибка полей" },
+          "401": { "description": "Вход не выполнен" },
+          "403": { "description": "Недостаточно прав" },
+          "404": { "description": "Нет записи" },
+          "409": { "description": "Конфликт данных" }
+        }
+      }
+    },
+    "/api/batches": {
+      "post": {
+        "summary": "Регистрация партии",
+        "description": "Мастер или администратор",
+        "parameters": [],
+        "security": [{ "bearer": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "jobId": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "exclusiveMinimum": true,
+                    "maximum": 2147483647
+                  },
+                  "shiftId": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "exclusiveMinimum": true,
+                    "maximum": 2147483647
+                  },
+                  "good": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000000
+                  },
+                  "defect": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000000
+                  },
+                  "reason": { "type": "string", "maxLength": 160 },
+                  "key": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                },
+                "required": [
+                  "jobId",
+                  "shiftId",
+                  "good",
+                  "defect",
+                  "reason",
+                  "key"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Успешно" },
+          "400": { "description": "Ошибка полей" },
+          "401": { "description": "Вход не выполнен" },
+          "403": { "description": "Недостаточно прав" },
+          "404": { "description": "Нет записи" },
+          "409": { "description": "Конфликт данных" }
+        }
+      },
+      "get": {
+        "summary": "Список batches",
+        "description": "Чтение. Журнал событий доступен администратору.",
+        "parameters": [],
+        "security": [{ "bearer": [] }],
+        "responses": {
+          "200": { "description": "Успешно" },
+          "400": { "description": "Ошибка полей" },
+          "401": { "description": "Вход не выполнен" },
+          "403": { "description": "Недостаточно прав" },
+          "404": { "description": "Нет записи" },
+          "409": { "description": "Конфликт данных" }
+        }
+      }
+    },
+    "/api/looms": {
+      "post": {
+        "summary": "Добавление станка",
+        "description": "Администратор",
+        "parameters": [],
+        "security": [{ "bearer": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string", "minLength": 1, "maxLength": 100 }
+                },
+                "required": ["name"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Успешно" },
+          "400": { "description": "Ошибка полей" },
+          "401": { "description": "Вход не выполнен" },
+          "403": { "description": "Недостаточно прав" },
+          "404": { "description": "Нет записи" },
+          "409": { "description": "Конфликт данных" }
+        }
+      },
+      "get": {
+        "summary": "Список looms",
+        "description": "Чтение. Журнал событий доступен администратору.",
+        "parameters": [],
+        "security": [{ "bearer": [] }],
+        "responses": {
+          "200": { "description": "Успешно" },
+          "400": { "description": "Ошибка полей" },
+          "401": { "description": "Вход не выполнен" },
+          "403": { "description": "Недостаточно прав" },
+          "404": { "description": "Нет записи" },
+          "409": { "description": "Конфликт данных" }
+        }
+      }
+    },
+    "/api/looms/{id}": {
+      "patch": {
+        "summary": "Смена режима станка",
+        "description": "Мастер или администратор",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "security": [{ "bearer": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": { "repair": { "type": "boolean" } },
+                "required": ["repair"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Успешно" },
+          "400": { "description": "Ошибка полей" },
+          "401": { "description": "Вход не выполнен" },
+          "403": { "description": "Недостаточно прав" },
+          "404": { "description": "Нет записи" },
+          "409": { "description": "Конфликт данных" }
+        }
+      }
+    },
+    "/api/materials": {
+      "post": {
+        "summary": "Добавление сырья",
+        "description": "Администратор",
+        "parameters": [],
+        "security": [{ "bearer": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string", "minLength": 1, "maxLength": 100 }
+                },
+                "required": ["name"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Успешно" },
+          "400": { "description": "Ошибка полей" },
+          "401": { "description": "Вход не выполнен" },
+          "403": { "description": "Недостаточно прав" },
+          "404": { "description": "Нет записи" },
+          "409": { "description": "Конфликт данных" }
+        }
+      },
+      "get": {
+        "summary": "Список materials",
+        "description": "Чтение. Журнал событий доступен администратору.",
+        "parameters": [],
+        "security": [{ "bearer": [] }],
+        "responses": {
+          "200": { "description": "Успешно" },
+          "400": { "description": "Ошибка полей" },
+          "401": { "description": "Вход не выполнен" },
+          "403": { "description": "Недостаточно прав" },
+          "404": { "description": "Нет записи" },
+          "409": { "description": "Конфликт данных" }
+        }
+      }
+    },
+    "/api/receipts": {
+      "post": {
+        "summary": "Приёмка сырья",
+        "description": "Мастер или администратор",
+        "parameters": [],
+        "security": [{ "bearer": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "materialId": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "exclusiveMinimum": true,
+                    "maximum": 2147483647
+                  },
+                  "partnerId": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "exclusiveMinimum": true,
+                    "maximum": 2147483647
+                  },
+                  "grams": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "exclusiveMinimum": true,
+                    "maximum": 2147483647
+                  }
+                },
+                "required": ["materialId", "partnerId", "grams"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Успешно" },
+          "400": { "description": "Ошибка полей" },
+          "401": { "description": "Вход не выполнен" },
+          "403": { "description": "Недостаточно прав" },
+          "404": { "description": "Нет записи" },
+          "409": { "description": "Конфликт данных" }
+        }
+      },
+      "get": {
+        "summary": "Список receipts",
+        "description": "Чтение. Журнал событий доступен администратору.",
+        "parameters": [],
+        "security": [{ "bearer": [] }],
+        "responses": {
+          "200": { "description": "Успешно" },
+          "400": { "description": "Ошибка полей" },
+          "401": { "description": "Вход не выполнен" },
+          "403": { "description": "Недостаточно прав" },
+          "404": { "description": "Нет записи" },
+          "409": { "description": "Конфликт данных" }
+        }
+      }
+    },
+    "/api/partners": {
+      "post": {
+        "summary": "Новый контрагент",
+        "description": "Администратор",
+        "parameters": [],
+        "security": [{ "bearer": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": ["Поставщик", "Заказчик"]
+                  },
+                  "contact": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  }
+                },
+                "required": ["name", "kind", "contact"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Успешно" },
+          "400": { "description": "Ошибка полей" },
+          "401": { "description": "Вход не выполнен" },
+          "403": { "description": "Недостаточно прав" },
+          "404": { "description": "Нет записи" },
+          "409": { "description": "Конфликт данных" }
+        }
+      },
+      "get": {
+        "summary": "Список partners",
+        "description": "Чтение. Журнал событий доступен администратору.",
+        "parameters": [],
+        "security": [{ "bearer": [] }],
+        "responses": {
+          "200": { "description": "Успешно" },
+          "400": { "description": "Ошибка полей" },
+          "401": { "description": "Вход не выполнен" },
+          "403": { "description": "Недостаточно прав" },
+          "404": { "description": "Нет записи" },
+          "409": { "description": "Конфликт данных" }
+        }
+      }
+    },
+    "/api/departments": {
+      "post": {
+        "summary": "Новое подразделение",
+        "description": "Администратор",
+        "parameters": [],
+        "security": [{ "bearer": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string", "minLength": 1, "maxLength": 100 }
+                },
+                "required": ["name"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Успешно" },
+          "400": { "description": "Ошибка полей" },
+          "401": { "description": "Вход не выполнен" },
+          "403": { "description": "Недостаточно прав" },
+          "404": { "description": "Нет записи" },
+          "409": { "description": "Конфликт данных" }
+        }
+      },
+      "get": {
+        "summary": "Список departments",
+        "description": "Чтение. Журнал событий доступен администратору.",
+        "parameters": [],
+        "security": [{ "bearer": [] }],
+        "responses": {
+          "200": { "description": "Успешно" },
+          "400": { "description": "Ошибка полей" },
+          "401": { "description": "Вход не выполнен" },
+          "403": { "description": "Недостаточно прав" },
+          "404": { "description": "Нет записи" },
+          "409": { "description": "Конфликт данных" }
+        }
+      }
+    },
+    "/api/employees": {
+      "post": {
+        "summary": "Новый сотрудник",
+        "description": "Администратор",
+        "parameters": [],
+        "security": [{ "bearer": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "position": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "departmentId": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "exclusiveMinimum": true,
+                    "maximum": 2147483647
+                  }
+                },
+                "required": ["name", "position", "departmentId"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Успешно" },
+          "400": { "description": "Ошибка полей" },
+          "401": { "description": "Вход не выполнен" },
+          "403": { "description": "Недостаточно прав" },
+          "404": { "description": "Нет записи" },
+          "409": { "description": "Конфликт данных" }
+        }
+      },
+      "get": {
+        "summary": "Список employees",
+        "description": "Чтение. Журнал событий доступен администратору.",
+        "parameters": [],
+        "security": [{ "bearer": [] }],
+        "responses": {
+          "200": { "description": "Успешно" },
+          "400": { "description": "Ошибка полей" },
+          "401": { "description": "Вход не выполнен" },
+          "403": { "description": "Недостаточно прав" },
+          "404": { "description": "Нет записи" },
+          "409": { "description": "Конфликт данных" }
+        }
+      }
+    },
+    "/api/shifts": {
+      "post": {
+        "summary": "Планирование смены",
+        "description": "Мастер или администратор",
+        "parameters": [],
+        "security": [{ "bearer": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "employeeId": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "exclusiveMinimum": true,
+                    "maximum": 2147483647
+                  },
+                  "date": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  "period": { "type": "string", "enum": ["День", "Ночь"] }
+                },
+                "required": ["employeeId", "date", "period"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Успешно" },
+          "400": { "description": "Ошибка полей" },
+          "401": { "description": "Вход не выполнен" },
+          "403": { "description": "Недостаточно прав" },
+          "404": { "description": "Нет записи" },
+          "409": { "description": "Конфликт данных" }
+        }
+      },
+      "get": {
+        "summary": "Список shifts",
+        "description": "Чтение. Журнал событий доступен администратору.",
+        "parameters": [],
+        "security": [{ "bearer": [] }],
+        "responses": {
+          "200": { "description": "Успешно" },
+          "400": { "description": "Ошибка полей" },
+          "401": { "description": "Вход не выполнен" },
+          "403": { "description": "Недостаточно прав" },
+          "404": { "description": "Нет записи" },
+          "409": { "description": "Конфликт данных" }
+        }
+      }
+    },
+    "/api/state": {
+      "get": {
+        "summary": "Сводка цеха",
+        "description": "Чтение. Журнал событий доступен администратору.",
+        "parameters": [],
+        "security": [{ "bearer": [] }],
+        "responses": {
+          "200": { "description": "Успешно" },
+          "400": { "description": "Ошибка полей" },
+          "401": { "description": "Вход не выполнен" },
+          "403": { "description": "Недостаточно прав" },
+          "404": { "description": "Нет записи" },
+          "409": { "description": "Конфликт данных" }
+        }
+      }
+    },
+    "/api/export.xlsx": {
+      "get": {
+        "summary": "Выгрузка Excel",
+        "description": "Чтение. Журнал событий доступен администратору.",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string", "format": "date" }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string", "format": "date" }
+          }
+        ],
+        "security": [{ "bearer": [] }],
+        "responses": {
+          "200": { "description": "Успешно" },
+          "400": { "description": "Ошибка полей" },
+          "401": { "description": "Вход не выполнен" },
+          "403": { "description": "Недостаточно прав" },
+          "404": { "description": "Нет записи" },
+          "409": { "description": "Конфликт данных" }
+        }
+      }
+    },
+    "/api/events": {
+      "get": {
+        "summary": "Список events",
+        "description": "Чтение. Журнал событий доступен администратору.",
+        "parameters": [],
+        "security": [{ "bearer": [] }],
+        "responses": {
+          "200": { "description": "Успешно" },
+          "400": { "description": "Ошибка полей" },
+          "401": { "description": "Вход не выполнен" },
+          "403": { "description": "Недостаточно прав" },
+          "404": { "description": "Нет записи" },
+          "409": { "description": "Конфликт данных" }
+        }
+      }
+    }
+  }
+}

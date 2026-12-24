@@ -1,0 +1,7 @@
+digraph G {graph[pad=.22,nodesep=.33,ranksep=.46,bgcolor="white"]; node[fontname="Arial",fontsize=15,color="#32567d",style=filled,fillcolor="#eef5fb",margin=".20,.13",fontcolor="#17283f"];edge[fontname="Arial",fontsize=13,color="#42638a",fontcolor="#233954"];node[shape=box,style="rounded,filled"]
+ start[shape=point,width=.16,fillcolor="#223344"];end[shape=doublecircle,label="",width=.22,fillcolor="#223344"]
+ q[label="В очереди"];w[label="В работе"];c[label="Завершён"]
+ start->q[label="без станка"];start->w[label="станок свободен"]
+ q->w[label="назначить станок"];w->q[label="снять со станка"]
+ w->w[label="выпуск < остатка"]
+ w->c[label="выпуск = остаток"];q->c[label="план снижен до факта > 0"];c->end}

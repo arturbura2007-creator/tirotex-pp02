@@ -1,0 +1,11 @@
+digraph G {graph[pad=.22,nodesep=.33,ranksep=.46,bgcolor="white"]; node[fontname="Arial",fontsize=15,color="#32567d",style=filled,fillcolor="#eef5fb",margin=".20,.13",fontcolor="#17283f"];edge[fontname="Arial",fontsize=13,color="#42638a",fontcolor="#233954"];node[shape=box3d]
+ subgraph cluster_pc{
+ label="Рабочая станция • Windows";fontname="Arial";color="#9aaebf"
+ client[label="«device» Браузер Chrome\nReact, Recharts, sessionStorage"]
+ server[label="«executionEnvironment» Node.js\nNestJS, Prisma, ExcelJS"]
+ pg[label="«executionEnvironment» PostgreSQL 17\nБаза postgres, схема public"]
+ client->server[label="HTTP 127.0.0.1:3413"]
+ server->pg[label="TCP 127.0.0.1:55431"]
+ }
+ file[shape=folder,label="XLSX / PDF"];volume[shape=cylinder,label="Файлы БД"]
+ client->file[label="сохранение"];pg->volume[label="запись"]}

@@ -1,0 +1,4 @@
+digraph G {graph[pad=.22,nodesep=.33,ranksep=.46,bgcolor="white"]; node[fontname="Arial",fontsize=15,color="#32567d",style=filled,fillcolor="#eef5fb",margin=".20,.13",fontcolor="#17283f"];edge[fontname="Arial",fontsize=13,color="#42638a",fontcolor="#233954"];node[shape=box,style="rounded,filled"]
+ start[shape=point,width=.16,fillcolor="#223344"];end[shape=doublecircle,label="",width=.22,fillcolor="#223344"]
+ v[label="Проверить JWT, роль и поля"];k[label="Ключ найден?",shape=diamond];same[label="Сверить параметры повтора"];check[label="Проверить заказ, смену и план"];debit[label="Списать сырьё при достаточном остатке"];ok[label="Списано?",shape=diamond];fail[label="Откат • HTTP 409"];save[label="Обновить заказ, записать партию и аудит"];commit[label="COMMIT • HTTP 201"]
+ start->v->k;k->same[label="да"];same->end[label="201 или 409"];k->check[label="нет"];check->debit->ok;ok->fail[label="нет"];ok->save[label="да"];save->commit;commit->end;fail->end}
