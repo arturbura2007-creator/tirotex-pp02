@@ -1,0 +1,123 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id     Int     @id @default(autoincrement())
+  login  String  @unique
+  hash   String
+  role   String
+  name   String
+  events Event[]
+}
+
+model Department {
+  id        Int        @id @default(autoincrement())
+  name      String     @unique
+  employees Employee[]
+}
+
+model Employee {
+  id           Int        @id @default(autoincrement())
+  name         String
+  position     String
+  departmentId Int
+  department   Department @relation(fields: [departmentId], references: [id])
+  shifts       Shift[]
+}
+
+model Shift {
+  id         Int      @id @default(autoincrement())
+  date       String
+  period     String
+  employeeId Int
+  employee   Employee @relation(fields: [employeeId], references: [id])
+  batches    Batch[]
+
+  @@unique([date, period, employeeId])
+}
+
+model Partner {
+  id       Int       @id @default(autoincrement())
+  name     String    @unique
+  kind     String
+  contact  String
+  orders   Job[]
+  receipts Receipt[]
+}
+
+model Material {
+  id       Int       @id @default(autoincrement())
+  name     String    @unique
+  grams    Int       @default(0)
+  orders   Job[]
+  receipts Receipt[]
+}
+
+model Receipt {
+  id         Int      @id @default(autoincrement())
+  materialId Int
+  material   Material @relation(fields: [materialId], references: [id])
+  partnerId  Int
+  partner    Partner  @relation(fields: [partnerId], references: [id])
+  grams      Int
+  date       String
+}
+
+model Loom {
+  id      Int     @id @default(autoincrement())
+  name    String  @unique
+  repair  Boolean @default(false)
+  orders  Job[]
+  batches Batch[]
+}
+
+model Job {
+  id         Int      @id @default(autoincrement())
+  partnerId  Int
+  partner    Partner  @relation(fields: [partnerId], references: [id])
+  materialId Int
+  material   Material @relation(fields: [materialId], references: [id])
+  loomId     Int?
+  loom       Loom?    @relation(fields: [loomId], references: [id])
+  fabric     String
+  plan       Int
+  rate       Int
+  due        String
+  done       Int      @default(0)
+  batches    Batch[]
+}
+
+model Batch {
+  id      Int    @id @default(autoincrement())
+  jobId   Int
+  job     Job    @relation(fields: [jobId], references: [id])
+  loomId  Int
+  loom    Loom   @relation(fields: [loomId], references: [id])
+  shiftId Int
+  shift   Shift  @relation(fields: [shiftId], references: [id])
+  good    Int
+  defect  Int
+  reason  String
+  grams   Int
+  date    String
+  key     String @unique
+
+  @@index([date])
+}
+
+model Event {
+  id     Int      @id @default(autoincrement())
+  userId Int
+  user   User     @relation(fields: [userId], references: [id])
+  action String
+  entity Int
+  at     DateTime @default(now())
+
+  @@index([at])
+}
